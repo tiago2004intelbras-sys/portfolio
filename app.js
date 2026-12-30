@@ -34,7 +34,7 @@ function lia() {
   const events = [{source:'Loja', id:1, amount:3500}];
   function render(message) {
     const {cents, count, duplicates} = reconcile(events);
-    show(money(cents), events.length+' avisos · '+count+' vendas únicas · '+duplicates+' repetições',message);
+    show(money(cents), 'Avisos: '+events.length+' · Vendas únicas: '+count+' · Repetições: '+duplicates,message);
   }
   action('Reenviar aviso',()=>{events.push(events[0]);render('Aviso repetido. O saldo foi preservado.')});
   action('Nova venda',()=>{events.push({...events[0],id:events.length+1});render('Uma nova comissão entrou no saldo.')});
