@@ -1,0 +1,10 @@
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const {reconcile,restore} = require('./core');
+const sale = {source:'A',id:1,amount:3500};
+test('reenvios preservam o saldo',()=>assert.deepEqual(reconcile(Array(10).fill(sale)),{count:1,cents:3500,duplicates:9}));
+test('origens independentes',()=>assert.equal(reconcile([sale,{...sale,source:'B'}]).cents,7000));
+test('conflito de valor',()=>assert.throws(()=>reconcile([sale,{...sale,amount:0}])));
+test('valor ausente',()=>assert.throws(()=>reconcile([{...sale,amount:null}])));
+test('recuperação',()=>assert.equal(restore('{"version":1,"step":2}'),2));
+test('cópia inválida',()=>assert.throws(()=>restore('{"version":1,"step":9}')));
